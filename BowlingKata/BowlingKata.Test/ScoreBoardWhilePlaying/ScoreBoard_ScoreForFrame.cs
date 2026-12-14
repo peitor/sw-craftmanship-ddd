@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace BowlingKata.Test.ScoreBoardWhilePlaying
 {
-    public class Game_ScoreForFrame
+    public class ScoreBoard_ScoreForFrame
     {
         [Test]
         public void ScoreForFrame_OneRoll()
