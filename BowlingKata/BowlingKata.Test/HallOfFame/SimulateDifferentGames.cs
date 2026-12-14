@@ -13,9 +13,9 @@ namespace BowlingKata.Test.HallOfFame
         {
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
             
-            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
-            var game = Game.NewGameWithPlayer("Peter Any-Bowler-Name");
-            game.GameFinished += hallOfFame.GameFinishedHappened;
+            var alley = new BowlingAlley();
+            var hallOfFame = alley.HallOfFame;
+            var game = alley.StartGame("Peter Any-Bowler-Name");
 
             
             12.Times(() => game.Roll(10));
@@ -29,9 +29,9 @@ namespace BowlingKata.Test.HallOfFame
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
             var finishTime = new DateTimeOffset(2026, 12, 14, 20, 15, 0, TimeSpan.Zero);
 
-            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
-            var game = Game.NewGameWithPlayer("Peter", new FixedTimeProvider(finishTime));
-            game.GameFinished += hallOfFame.GameFinishedHappened;
+            var alley = new BowlingAlley(new FixedTimeProvider(finishTime));
+            var hallOfFame = alley.HallOfFame;
+            var game = alley.StartGame("Peter");
 
             12.Times(() => game.Roll(10));
 
@@ -60,19 +60,17 @@ namespace BowlingKata.Test.HallOfFame
         public void ThreePerfectGamesFinished_SeeThem()
         {
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
+            var alley = new BowlingAlley();
+            var hallOfFame = alley.HallOfFame;
 
             
-            var game = Game.NewGameWithPlayer("1");
-            game.GameFinished += hallOfFame.GameFinishedHappened;
+            var game = alley.StartGame("1");
             12.Times(() => game.Roll(10));
             
-            var game1 = Game.NewGameWithPlayer("2");
-            game1.GameFinished += hallOfFame.GameFinishedHappened;
+            var game1 = alley.StartGame("2");
             12.Times(() => game1.Roll(10));
             
-            var game2 = Game.NewGameWithPlayer("3");
-            game2.GameFinished += hallOfFame.GameFinishedHappened;
+            var game2 = alley.StartGame("3");
             12.Times(() => game2.Roll(10));
 
             hallOfFame.Length.Should().Be(3);
@@ -86,22 +84,19 @@ namespace BowlingKata.Test.HallOfFame
         public void FullHallOfFame_NewLowScoreGameFinishes_NoImpact()
         {
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
+            var alley = new BowlingAlley();
+            var hallOfFame = alley.HallOfFame;
 
-            var game = Game.NewGameWithPlayer("1");
-            game.GameFinished += hallOfFame.GameFinishedHappened;
+            var game = alley.StartGame("1");
             12.Times(() => game.Roll(10));
-            var game1 = Game.NewGameWithPlayer("2");
-            game1.GameFinished += hallOfFame.GameFinishedHappened;
+            var game1 = alley.StartGame("2");
             12.Times(() => game1.Roll(10));
             
-            var game2 = Game.NewGameWithPlayer("3");
-            game2.GameFinished += hallOfFame.GameFinishedHappened;
+            var game2 = alley.StartGame("3");
             12.Times(() => game2.Roll(10));
 
             hallOfFame.Length.Should().Be(3);
-            var game3 = Game.NewGameWithPlayer("bad player :)");
-            game3.GameFinished += hallOfFame.GameFinishedHappened;
+            var game3 = alley.StartGame("bad player :)");
             20.Times(() => game3.Roll(1));
 
             game3.IsFinished.Should().Be(true);
@@ -116,40 +111,33 @@ namespace BowlingKata.Test.HallOfFame
         {
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
 
-            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
+            var alley = new BowlingAlley();
+            var hallOfFame = alley.HallOfFame;
 
             
-            var game4 = Game.NewGameWithPlayer("bad 1 :)");
-            game4.GameFinished += hallOfFame.GameFinishedHappened;
+            var game4 = alley.StartGame("bad 1 :)");
             20.Times(() => game4.Roll(1));
             
-            var game5 = Game.NewGameWithPlayer("bad 2 :)");
-            game5.GameFinished += hallOfFame.GameFinishedHappened;
+            var game5 = alley.StartGame("bad 2 :)");
             20.Times(() => game5.Roll(1));
             
-            var game6 = Game.NewGameWithPlayer("bad 3 :)");
-            game6.GameFinished += hallOfFame.GameFinishedHappened;
+            var game6 = alley.StartGame("bad 3 :)");
             20.Times(() => game6.Roll(1));
             
-            var game7 = Game.NewGameWithPlayer("bad 4 :)");
-            game7.GameFinished += hallOfFame.GameFinishedHappened;
+            var game7 = alley.StartGame("bad 4 :)");
             20.Times(() => game7.Roll(1));
 
             
             // These top 3 should show up in the hall of fame
-            var game = Game.NewGameWithPlayer("1");
-            game.GameFinished += hallOfFame.GameFinishedHappened;
+            var game = alley.StartGame("1");
             12.Times(() => game.Roll(10));
             
-            var game1 = Game.NewGameWithPlayer("2");
-            game1.GameFinished += hallOfFame.GameFinishedHappened;
+            var game1 = alley.StartGame("2");
             12.Times(() => game1.Roll(10));
             
-            var game2 = Game.NewGameWithPlayer("3");
-            game2.GameFinished += hallOfFame.GameFinishedHappened;
+            var game2 = alley.StartGame("3");
             12.Times(() => game2.Roll(10));
-            var game3 = Game.NewGameWithPlayer("4");
-            game3.GameFinished += hallOfFame.GameFinishedHappened;
+            var game3 = alley.StartGame("4");
             12.Times(() => game3.Roll(10));
 
             hallOfFame[0].Score.Should().Be(300);
@@ -165,11 +153,10 @@ namespace BowlingKata.Test.HallOfFame
         public void TwoPlayers_OneHallOfFame()
         {
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
-            var hallOfFameBoundedContext = new BowlingKata.HallOfFame.HallOfFame();
-            var game = Game.NewGameWithPlayer("Peter Any-Bowler-Name");
-            var game2 = Game.NewGameWithPlayer("Sepp");
-            game.GameFinished += hallOfFameBoundedContext.GameFinishedHappened;
-            game2.GameFinished += hallOfFameBoundedContext.GameFinishedHappened;
+            var alley = new BowlingAlley();
+            var hallOfFameBoundedContext = alley.HallOfFame;
+            var game = alley.StartGame("Peter Any-Bowler-Name");
+            var game2 = alley.StartGame("Sepp");
             
            
 
