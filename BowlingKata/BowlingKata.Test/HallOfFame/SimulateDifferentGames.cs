@@ -39,6 +39,24 @@ namespace BowlingKata.Test.HallOfFame
         }
 
         [Test]
+        public void SameScore_EarlierGameRanksHigher()
+        {
+            Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
+            var later = Game.NewGameWithPlayer("later", new FixedTimeProvider(new DateTimeOffset(2026, 12, 14, 21, 0, 0, TimeSpan.Zero)));
+            var earlier = Game.NewGameWithPlayer("earlier", new FixedTimeProvider(new DateTimeOffset(2026, 12, 14, 20, 0, 0, TimeSpan.Zero)));
+            later.GameFinished += hallOfFame.GameFinishedHappened;
+            earlier.GameFinished += hallOfFame.GameFinishedHappened;
+
+            // The later game reaches the Hall Of Fame first (e.g. delayed event delivery)
+            12.Times(() => later.Roll(10));
+            12.Times(() => earlier.Roll(10));
+
+            hallOfFame[0].PlayerName.Should().Be("earlier");
+            hallOfFame[1].PlayerName.Should().Be("later");
+        }
+
+        [Test]
         public void ThreePerfectGamesFinished_SeeThem()
         {
             Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;

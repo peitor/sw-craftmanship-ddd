@@ -25,7 +25,7 @@ namespace BowlingKata.HallOfFame
 
         private static IOrderedEnumerable<BowlingGame> GetAllGamesOrdered()
         {
-            return Database.GetAll<BowlingGame>(tablename: "HallOfFameGames").OrderByDescending(c => c.Score);
+            return Database.GetAll<BowlingGame>(tablename: "HallOfFameGames").OrderByDescending(c => c.Score).ThenBy(c => c.Date);
         }
     }
 }
