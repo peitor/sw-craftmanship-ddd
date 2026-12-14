@@ -118,7 +118,7 @@ namespace BowlingKata.Test.PlayingAGame
             var game = Game.NewGameWithPlayer("Peter");
             var scoreBoard = new Scoreboard();
             game.RollHappened += scoreBoard.RollHappened;
-            var gameFinishedHandler = GivenEventFinishedHandler(scoreBoard[Game.DefaultAnonymousPlayername]);
+            var gameFinishedHandler = Substitute.For<Action<GameFinishedData>>();
             scoreBoard.GameFinished += gameFinishedHandler;
 
             12.Times(() => game.Roll(10));

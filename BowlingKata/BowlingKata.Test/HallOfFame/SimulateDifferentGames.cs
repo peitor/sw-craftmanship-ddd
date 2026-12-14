@@ -1,5 +1,4 @@
-﻿using System;
-using BowlingKata.PlayingAGame;
+﻿using BowlingKata.PlayingAGame;
 using BowlingKata.ScoreBoardWhilePlaying;
 using Commons;
 using FluentAssertions;
@@ -76,13 +75,15 @@ namespace BowlingKata.Test.HallOfFame
             12.Times(() => game2.Roll(10));
 
             hallOfFame.Length.Should().Be(3);
-            Action<GameFinishedData> gameFinished = hallOfFame.GameFinishedHappened;
             var game3 = Game.NewGameWithPlayer("bad player :)");
-            var scoreBoard = new Scoreboard();
-            scoreBoard.GameFinished += gameFinished;
+            game3.RollHappened += scoreboard.RollHappened;
             20.Times(() => game3.Roll(1));
 
+            scoreboard["bad player :)"].IsFinished.Should().Be(true);
             hallOfFame.Length.Should().Be(3);
+            hallOfFame[0].PlayerName.Should().Be("1");
+            hallOfFame[1].PlayerName.Should().Be("2");
+            hallOfFame[2].PlayerName.Should().Be("3");
         }
 
         [Test]
