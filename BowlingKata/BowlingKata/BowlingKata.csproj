@@ -2,8 +2,6 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <Company>Zuehlke Engineering AG</Company>
-    <Copyright>Copyright © Zuehlke Engineering AG 2015</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
