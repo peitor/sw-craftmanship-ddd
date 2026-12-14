@@ -9,7 +9,6 @@ Only open items. Done items, decisions and reflections live in [Notes-Developmen
 
 ## Smells
 * Complicated bool: `return rollIndexNeededForCalculableResult >= currentRoll && currentRoll != 0 ? -1 : score;`
-* `// TODO: FIXME: ASAP!  This call is important.` in ScoreWhilePlayingGame.
 * ScoreForFrame is ugly as hell.
 * ScoreWhilePlayingGame has too many responsibilities (formerly: Game).
 * The static Database/Config is still not safe for parallel test runs (static ConnectionString set per test).
@@ -23,7 +22,6 @@ Only open items. Done items, decisions and reflections live in [Notes-Developmen
 * Hall Of Fame should verify Playername, Score, ...
 
 ## Open questions
-* What does "game finishes" mean? Which bounded context owns it?
 * Write 1 integration test, is that enough?
 
 ## Experiments

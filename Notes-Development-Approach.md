@@ -217,3 +217,21 @@ The `GameFinished` event is raised by the Scoreboard (not the Game anymore). The
   * Switched to FluentAssertions.
 
 Open items are in [BowlingKata/todo.md](BowlingKata/todo.md).
+
+# Continuation on 2026-12-14
+
+## Decision (revises the 2021 decision above): GameFinished is raised by the Game again
+Compared the code with the context map (images/04-context-map-...png): both events come from **Playing a Game**,
+`Roll` → Scoreboard and `GameFinished` → Hall Of Fame. The Scoreboard and the Hall Of Fame are independent consumers.
+
+The flow `Game → Scoreboard → Hall Of Fame` was wrong:
+  * "When is a game finished?" is a rule of Playing a Game, not of a visualizing context.
+  * Hall Of Fame depended on the Scoreboard although they have nothing to do with each other.
+
+Now:
+  * `Game` tracks its frames, knows `IsFinished` and raises `GameFinished` (PlayerName, TotalScore) exactly once.
+  * The Scoreboard only listens to `Roll` and calculates its running score. No more `GameFinished`/`IsFinished` there.
+  * Hall Of Fame tests wire `game.GameFinished += hallOfFame.GameFinishedHappened`, no Scoreboard involved.
+  * The scoring rules exist twice now (Game and ScoreWhilePlayingGame). Accepted: separate bounded contexts with their own models.
+  * Side effect: the old finish detection (`currentRoll >= 12`) missed short games, e.g. 9 strikes + open 10th frame (11 rolls). Covered by a test now.
+
