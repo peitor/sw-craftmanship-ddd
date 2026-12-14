@@ -1,6 +1,6 @@
 ﻿using System;
 using BowlingKata.PlayingAGame;
-using FluentAssertions;
+using AwesomeAssertions;
 using NSubstitute;
 using NUnit.Framework;
 

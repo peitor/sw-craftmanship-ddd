@@ -1,7 +1,7 @@
 ﻿using System;
 using BowlingKata.ScoreBoardWhilePlaying;
 using Commons;
-using FluentAssertions;
+using AwesomeAssertions;
 using NUnit.Framework;
 
 namespace BowlingKata.Test.ScoreBoardWhilePlaying

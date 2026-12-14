@@ -1,6 +1,6 @@
 ﻿using BowlingKata.PlayingAGame;
 using BowlingKata.ScoreBoardWhilePlaying;
-using FluentAssertions;
+using AwesomeAssertions;
 using NUnit.Framework;
 
 namespace BowlingKata.Test.ScoreBoardWhilePlaying

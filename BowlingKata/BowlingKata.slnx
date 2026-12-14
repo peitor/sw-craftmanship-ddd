@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/documentation/">
+    <File Path="todo.md" />
+  </Folder>
+  <Project Path="BowlingKata.Test/BowlingKata.Test.csproj" />
+  <Project Path="BowlingKata/BowlingKata.csproj" />
+  <Project Path="Commons/Commons.csproj" />
+</Solution>

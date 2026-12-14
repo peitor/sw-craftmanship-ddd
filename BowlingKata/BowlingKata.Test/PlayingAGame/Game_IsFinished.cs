@@ -2,7 +2,7 @@
 using BowlingKata.PlayingAGame;
 using BowlingKata.ScoreBoardWhilePlaying;
 using Commons;
-using FluentAssertions;
+using AwesomeAssertions;
 using NSubstitute;
 using NUnit.Framework;
 
