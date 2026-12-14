@@ -9,6 +9,7 @@ namespace BowlingKata.PlayingAGame
         private const int LastFrame = 10;
 
         private string PlayerName { get; set; } = "(default Playername)";
+        private TimeProvider TimeProvider { get; set; } = TimeProvider.System;
 
         private readonly List<int> rolls = new List<int>();
         private int currentFrame = 1;
@@ -30,7 +31,12 @@ namespace BowlingKata.PlayingAGame
 
         public static Game NewGameWithPlayer(string playerName)
         {
-            var newGameWithPlayer = new Game {PlayerName = playerName};
+            return NewGameWithPlayer(playerName, TimeProvider.System);
+        }
+
+        public static Game NewGameWithPlayer(string playerName, TimeProvider timeProvider)
+        {
+            var newGameWithPlayer = new Game {PlayerName = playerName, TimeProvider = timeProvider};
             return newGameWithPlayer;
         }
 
@@ -124,6 +130,7 @@ namespace BowlingKata.PlayingAGame
             {
                 TotalScore = TotalScore(),
                 PlayerName = PlayerName,
+                FinishedAt = TimeProvider.GetUtcNow(),
             });
         }
     }

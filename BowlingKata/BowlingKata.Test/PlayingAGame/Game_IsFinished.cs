@@ -143,6 +143,18 @@ namespace BowlingKata.Test.PlayingAGame
         }
 
         [Test]
+        public void GameFinished_EventContainsFinishTime()
+        {
+            var finishTime = new DateTimeOffset(2026, 12, 14, 20, 15, 0, TimeSpan.Zero);
+            var game = Game.NewGameWithPlayer("Peter", new FixedTimeProvider(finishTime));
+            var gameFinishedHandler = GivenEventFinishedHandler(game);
+
+            12.Times(() => game.Roll(10));
+
+            gameFinishedHandler.Received(1).Invoke(Arg.Is<GameFinishedData>(data => data.FinishedAt == finishTime));
+        }
+
+        [Test]
         public void FifteenRollsOfOne_NotFinished()
         {
             var game = Game.NewGameWithAnonymousPlayer();
