@@ -12,7 +12,6 @@ Only open items. Done items, decisions and reflections live in [Notes-Developmen
 * ScoreForFrame is ugly as hell.
 * ScoreWhilePlayingGame has too many responsibilities (formerly: Game).
 * The static Database/Config is still not safe for parallel test runs (static ConnectionString set per test).
-* The world that hooks up the bounded contexts is weird somehow (wiring happens in the tests, no composition root).
 * Inconsistent APIs between Game.NewGameWithPlayer and new Scoreboard().
 * Fix the remaining TODOs in code.
 * Update the context map image (images/2019-07-12-bounded-context-not-separated.png is outdated).
@@ -20,6 +19,7 @@ Only open items. Done items, decisions and reflections live in [Notes-Developmen
 ## Features
 * Scoreboard simulation in tests: Player "Peter" rolls 10, 4, 7, 1 --> sees state of game.
 * Hall Of Fame should verify Playername, Score, ...
+* Hall Of Fame shows Top 3, the context map says getTop10(). Decide which one is right.
 
 ## Open questions
 * Write 1 integration test, is that enough?

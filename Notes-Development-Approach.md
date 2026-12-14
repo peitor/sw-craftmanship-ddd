@@ -235,3 +235,12 @@ Now:
   * The scoring rules exist twice now (Game and ScoreWhilePlayingGame). Accepted: separate bounded contexts with their own models.
   * Side effect: the old finish detection (`currentRoll >= 12`) missed short games, e.g. 9 strikes + open 10th frame (11 rolls). Covered by a test now.
 
+## Hall Of Fame got the Date from the context map
+  * `Game` puts `FinishedAt` into `GameFinishedData`. Time comes from an injectable `TimeProvider`, tests use `FixedTimeProvider`.
+  * `BowlingGame` in the Hall Of Fame stores the `Date`.
+  * Decision: same score -> the earlier game ranks higher. Before, ties were ordered by insertion order of the database by accident.
+
+## BowlingAlley as composition root
+`BowlingAlley.StartGame(playerName)` wires a new Game to the Scoreboard (Roll) and the Hall Of Fame (GameFinished).
+The context map is now visible in one place in the code, not spread over the tests.
+Hall Of Fame simulations use it. Only `SameScore_EarlierGameRanksHigher` wires by hand (two clocks, delayed event delivery).
