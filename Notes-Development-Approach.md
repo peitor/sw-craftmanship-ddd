@@ -194,3 +194,26 @@ The current context map looks like this:
 
 ## Thought: Use ApprovalTests to nail the current state and refactor code.
 
+
+
+# Continuation on 2021-07-28 .. 2021-08-03
+
+## Scoreboard got its own Game -> separate bounded contexts
+Parallel change: duplicated the Game into ScoreBoardWhilePlaying (ScoreWhilePlayingGame), redirected the callers, then removed the dead code.
+
+## Decision
+The Game only raises a `RollHappened` event (with PlayerName and Pins). The Scoreboard listens to it and calculates the score.
+
+## Decision
+The `GameFinished` event is raised by the Scoreboard (not the Game anymore). The Hall Of Fame listens to it.
+
+## Done (closed from todo.md)
+  * Scoreboard should not use the Game, but have its own. Separate Bounded Contexts!
+  * The raising of the event is in the Game. --> moved out of the Game.
+  * The raise event is probably buggy and broken. --> rewritten in the Scoreboard, covered by tests.
+  * Fixed global state issue that caused parallel test runs to fail (Database + Config.ConnectionString).
+  * Separated all classes into own files and folders, one folder per bounded context.
+  * Removed TotalScore, only CurrentScore is used.
+  * Switched to FluentAssertions.
+
+Open items are in [BowlingKata/todo.md](BowlingKata/todo.md).
