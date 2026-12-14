@@ -1,13 +1,14 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Commons;
 
 namespace BowlingKata.HallOfFame
 {
     public class HallOfFameRepository
     {
-        public void StoreGame(int score, string playerName)
+        public void StoreGame(int score, string playerName, DateTimeOffset date)
         {
-            Database.Add("HallOfFameGames", new BowlingGame(score, playerName));
+            Database.Add("HallOfFameGames", new BowlingGame(score, playerName, date));
         }
 
         public BowlingGame[] GetAllGames()

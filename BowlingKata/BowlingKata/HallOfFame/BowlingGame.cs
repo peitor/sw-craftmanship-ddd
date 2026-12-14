@@ -1,4 +1,5 @@
-﻿using Commons;
+﻿using System;
+using Commons;
 
 namespace BowlingKata.HallOfFame
 {
@@ -8,10 +9,13 @@ namespace BowlingKata.HallOfFame
 
         public int Score { get; }
 
-        public BowlingGame(int score, string playerName)
+        public DateTimeOffset Date { get; }
+
+        public BowlingGame(int score, string playerName, DateTimeOffset date)
         {
             PlayerName = playerName;
             Score = score;
+            Date = date;
         }
     }
 }

@@ -22,7 +22,8 @@ namespace BowlingKata.HallOfFame
         {
             new HallOfFameRepository().StoreGame(
                 gameFinishedData.TotalScore,
-                gameFinishedData.PlayerName);
+                gameFinishedData.PlayerName,
+                gameFinishedData.FinishedAt);
         }
     }
 }

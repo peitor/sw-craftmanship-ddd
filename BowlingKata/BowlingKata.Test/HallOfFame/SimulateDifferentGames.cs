@@ -1,4 +1,5 @@
-﻿using BowlingKata.PlayingAGame;
+﻿using System;
+using BowlingKata.PlayingAGame;
 using Commons;
 using AwesomeAssertions;
 using NUnit.Framework;
@@ -22,6 +23,20 @@ namespace BowlingKata.Test.HallOfFame
             hallOfFame[0].PlayerName.Should().Be("Peter Any-Bowler-Name");
         }
 
+        [Test]
+        public void OnePerfectGameFinished_SeeDate()
+        {
+            Config.ConnectionString = System.Reflection.MethodBase.GetCurrentMethod().Name;
+            var finishTime = new DateTimeOffset(2026, 12, 14, 20, 15, 0, TimeSpan.Zero);
+
+            var hallOfFame = new BowlingKata.HallOfFame.HallOfFame();
+            var game = Game.NewGameWithPlayer("Peter", new FixedTimeProvider(finishTime));
+            game.GameFinished += hallOfFame.GameFinishedHappened;
+
+            12.Times(() => game.Roll(10));
+
+            hallOfFame[0].Date.Should().Be(finishTime);
+        }
 
         [Test]
         public void ThreePerfectGamesFinished_SeeThem()
